@@ -45,18 +45,23 @@ An [Orca](https://orca.dev) plugin to monitor and control a local or remote [`Ka
    ```sh
    teamclaude server
    ```
-2. Install directly from GitHub:
+2. **Via Orca Community Marketplace (recommended once indexed):**
+   - Check the live listing status at [orca.dev/plugins/commarla/orca-teamclaude](https://orca.dev/plugins/commarla/orca-teamclaude).
+   - In Orca, open **Settings → Plugins → Add marketplace**, add `https://github.com/stablyai/orca-community-plugins.git` (ref `main`), search for **TeamClaude**, and click **Install**.
+3. **Or install directly from GitHub via CLI:**
    ```sh
    orca plugin install commarla/orca-teamclaude
+   # Or pin a specific release tag:
+   orca plugin install commarla/orca-teamclaude@v0.1.0
    ```
    Orca prints the exact re-run command with `--approve <fingerprint>` for the declared worker capabilities; run that command to approve and enable the plugin.
-3. Or load a local clone for development:
+4. **Or load a local clone for development:**
    ```sh
    git clone https://github.com/commarla/orca-teamclaude.git
    orca plugin dev load ./orca-teamclaude
    ```
    *(Confirm with the printed `--approve <fingerprint>` command when prompted.)*
-4. Open the panel by clicking the **TeamClaude** item in Orca's bottom status bar, or via CLI:
+5. Open the panel by clicking the **TeamClaude** item in Orca's bottom status bar, or via CLI:
    ```sh
    orca plugin open commarla.teamclaude
    ```

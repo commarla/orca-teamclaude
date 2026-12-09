@@ -5,8 +5,13 @@
   "version": "0.1.0",
   "description": "Monitors TeamClaude / TeamRouter proxy pool status, active accounts, and 5-hour, weekly, and per-model usage.",
   "license": "MIT",
+  "author": {
+    "name": "commarla",
+    "url": "https://github.com/commarla"
+  },
   "repository": "https://github.com/commarla/orca-teamclaude",
   "homepage": "https://github.com/commarla/orca-teamclaude",
+  "icon": "assets/icon.png",
   "engines": {
     "orca": ">=1.4.248"
   },
