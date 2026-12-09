@@ -1,0 +1,84 @@
+{
+  "manifestVersion": 2,
+  "id": "teamclaude",
+  "name": "TeamClaude",
+  "version": "0.1.0",
+  "description": "Monitors TeamClaude / TeamRouter proxy pool status, active accounts, and 5-hour, weekly, and per-model usage.",
+  "license": "MIT",
+  "repository": "https://github.com/commarla/orca-teamclaude",
+  "homepage": "https://github.com/commarla/orca-teamclaude",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "commands": [
+      {
+        "id": "teamclaude.openPanel",
+        "title": "Open TeamClaude Panel"
+      }
+    ],
+    "panels": [
+      {
+        "id": "teamclaude",
+        "title": "TeamClaude",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "teamclaude-usage",
+        "text": "TeamClaude",
+        "icon": "gauge",
+        "tooltip": "TeamClaude proxy pool status and usage",
+        "command": "teamclaude.openPanel"
+      }
+    ],
+    "settings": [
+      {
+        "key": "proxyUrl",
+        "title": "Proxy URL",
+        "description": "Base URL of the TeamClaude/TeamRouter proxy (e.g. http://127.0.0.1:3456). Leave empty to auto-discover from ~/.config/teamrouter.json or ~/.config/teamclaude.json.",
+        "type": "string"
+      },
+      {
+        "key": "apiKey",
+        "title": "Proxy API key",
+        "description": "Optional x-api-key override for a remote proxy. Leave empty to use proxy.apiKey from the local config file.",
+        "type": "string"
+      },
+      {
+        "key": "pollIntervalSeconds",
+        "title": "Poll interval (seconds)",
+        "description": "How often the worker polls TeamClaude status in seconds.",
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 300,
+        "default": 30
+      },
+      {
+        "key": "usageThreshold",
+        "title": "5-hour usage alert (%)",
+        "description": "Optional. Notify once when an active account's 5-hour usage reaches this percentage. Unset, alerts follow TeamClaude's configured switch threshold.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
